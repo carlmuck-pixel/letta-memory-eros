@@ -1,6 +1,6 @@
 ---
 name: storyline-migration
-description: Confirmed decisions for the Whispers → StoryLine (Obsidian plugin) migration, Nov 2026.
+description: Confirmed Whispers canon decisions (lore, lineage, escalation law), StoryLine migration/build status, and Carl's standing open-decision queue.
 ---
 
 # Whispers → StoryLine migration decisions (Nov 13, 2026)
@@ -54,10 +54,12 @@ scene transforms — must be identical, not re-imagined per file).
 - ~84 distinct raw location strings across scenes; only 7 of 9 characters have full
   `kb/characters/<slug>/` sheets (Elara Hamilton, Mira Santoni lack them).
 
-**Execution artifacts:** deterministic converter `whispers/work/storyline_convert.py` and validator
-`whispers/work/storyline_validate.py` (re-run these instead of re-writing). Judgment work (9
-character consolidations, location registry, Lore/Items/Echoes profile) runs as parallel shadow
-agents that write vault files directly and return compact receipts + registry entries.
+**Execution artifacts:** deterministic converter `work/storyline_convert.py` and validator
+`work/storyline_validate.py` — re-run these instead of re-writing (see the
+`editing-whispers-corpus` skill for how to run them, what is generated vs. authored, and the
+canon-change cascade checklist). Judgment work (9 character consolidations, location registry,
+Lore/Items/Echoes profile) runs as parallel shadow agents that write vault files directly and
+return compact receipts + registry entries.
 
 **Open continuity contradictions flagged during consolidation:** Finn = husband (vocab.md) vs
 partner (kb); Jonas status contradictory in Elena's sources; Elena missing from vocab.md.
@@ -66,10 +68,11 @@ partner (kb); Jonas status contradictory in Elena's sources; Elena missing from 
 
 Delivered in staging vault: 140 scenes + project file + 94 Codex entities (9 characters,
 72 locations incl. 37 parented children + Echoes.md world file, 11 Lore + Holloway Journal).
-Validator baseline: 26 "unresolved" refs are intended plain-text bit-parts (Jamie, Lydia,
-Sophie, Julian, George, Isabel, Alfred, Lady Elizabeth, Mrs. Murray/Madge, Sir Alistair,
-Neighbor, Finn, "The Coven (Nurses)", "The Photo Family", "Nicholas (The Stranger)",
-"The Cailleach (Hag)"); 2 pov warnings (plain-text collectives); all else clean.
+Validator baseline (current): `scenes=140 entities=96 problems=25 warnings=2`. The 25 "unresolved"
+refs are intended plain-text bit-parts (Jamie, Lydia, Sophie, Julian, George, Isabel, Alfred,
+Lady Elizabeth, Mrs. Murray/Madge, Sir Alistair, Neighbor, Finn, "The Coven (Nurses)",
+"The Photo Family", "The Cailleach (Hag)"); 2 pov warnings (plain-text collectives); all else
+clean. Clearing names Carl hasn't ruled on is his call — never invent a character to go green.
 
 **Converter quirks (verified, encoded in the script):** 3 ch24 files use dash filenames
 `Scene 24.1-Title.md` (no spaces); source corruption `Aoife O''Reilly` (double apostrophe)
@@ -78,15 +81,21 @@ comments) stripped from notes; only 2 flashbacks exist (Cannes 2022-05-20, Maldi
 2019-07-02); act overrides applied on 95 scenes (frontmatter act was stale).
 
 **Carl's decision queue:** (1) 10 scenes with `pov: null` — ch18 (18-03,05,06,07,08),
-ch29 (all four), 24-03. (2) `Nicholas (The Stranger)` (17-07) intentionally unmapped —
-maybe Nick in disguise? (3) Chosen resolutions: Clive age 42 (sheet's 32 stale per
-CORE_TRUTH b.1983), Aoife 40 (vs 39), Monica physicals per newer More Detail, Roisin–Finn
-= partner, Jonas left as Elena's boyfriend per her sheet (contradicts ch23), Pact of Kings
-authorship unreconciled (Clive vs Aoife-as-Auditor). (4) vocab.md lacks Elena + Justine
-rows — offered to patch. (5) Ch 27/28 dirs genuinely empty (placeholders).
+ch29 (all four), 24-03. (2) Chosen resolutions already applied, needing his blessing: Clive age 42
+(sheet's 32 stale per CORE_TRUTH b.1983), Aoife 40 (vs 39), Monica physicals per newer More Detail,
+Roisin–Finn = partner, Jonas left as Elena's boyfriend per her sheet (contradicts ch23), Pact of
+Kings authorship unreconciled (Clive vs Aoife-as-Auditor). (3) vocab.md lacks Elena + Justine
+rows — offered to patch.
 
-**Volatile risk:** converter reads `/tmp/storyline_registry/*.yaml` (agent-built registry)
-and reports live there — copy registry + reports into `whispers/work/` to survive a reboot.
+**Bridge arc (ch 26–28):** scene-level outlines already exist in `work/outline/` (4 + 3 + 3,
+with perceptual firewalls and sensory anchors; see `work/HANDOVER.md`) — the next move is drafting
+or critiquing those, not re-planning from `kb/plot/bridge-arc.md`. The empty ch27/28 manuscript
+directories are unfilled placeholders, not lost scenes.
+
+**Registry location (resolved):** the converter and validator read
+`whispers/work/storyline_registry/*.yaml` and write reports there — committed on the drive, reboot
+safe. Any `/tmp/storyline_registry` copy is a leftover; ignore it (a stale docstring in the
+converter still mentions the old path).
 
 **Canonical root moved (18 Nov 2026):** Carl works from `/Volumes/G-DRIVE ArmorATD/writing/whispers`
 now (external drive). Old `~/Documents/writing/whispers` copy still exists — treat as stale
@@ -104,6 +113,11 @@ sexual relationship finding its exit; The Shattering is catalyst; lore objects (
 lead box, papyrus, porphyry) are set dressing early; mythic/occult minimal to start,
 growing into the climax. Codified in Hall Clock codex custom + kb page Decisions #4.
 
+**Primary source:** the recovered Mistral thread `kb/world/lore/mistral notes - journal and related.md`
+(48 KB, handed over by Carl 13 Nov after a corpus search came up empty) is the origin of the
+lead-box/clock/papyrus lore and of any "Mistral-sourced" claim; `kb/world/lore/lead-box-and-hall-clock.md`
+is the derived canon page. Check the thread before inventing either.
+
 **Decided:** clock ran perfectly until Holland House raid night **27/28 Sept 1940**
 (verified via Survey of London vol. 37 / MOI-IWM HU 94331: ten-hour **incendiary** raid,
 oil bomb + "Molotov breadbasket" — the popular **"parachute mine" is unsupported**, all
@@ -120,9 +134,16 @@ Etruscan = **Mira's hook** (Tuscany). Artifacts: `kb/world/lore/lead-box-and-hal
 aliases; Echoes + Kensington lore + journal codex updated; converter/validator re-run
 clean (140 scenes / 95 entities).
 
-**Awaiting Carl:** vocab.md patch (Elena/Justine rows + clock/box terms) still unapproved;
-pendulum-toucher parked for Act III; validator's remaining unresolved refs Julian/Isabel/
-Alfred/Lady Elizabeth (from the known-26 list).
+**Awaiting Carl (as of 18 Nov):** (1) vocab.md patch (Elena/Justine rows + clock/box terms) still
+unapproved. (2) Julian / Isabel / Alfred / Lady Elizabeth (scenes 17-07, 23-04, 24-01, 24-02) —
+new characters or aliases? Ruling takes validator problems 25 → ~0. (3) Journal handover year is
+soft: written as ~2001 (college departure, Guardian dies 2003) — confirm or re-date.
+(4) pendulum-toucher parked for Act III; then Clive's office showpiece-clock scene, then the bridge
+drafts. (5) Toolchain (`work/storyline_convert.py`, `storyline_validate.py`, `setup.sh`,
+`requirements.txt`) is uncommitted in the **drive's own git repo** — it is Carl's repo, so commit
+only when he asks. (6) Stale `~/Documents/writing/whispers` copy awaits a keep/delete decision.
+Restate this queue in the reply when Carl asks where we left off — he cannot scroll back to
+earlier messages.
 
 **Settled (Carl, round 2 — 13 Nov):** journal+DBS ~2001 from the Guardian just before his
 death (2003), as Clive left for American college; journal **left at the house, ignored by

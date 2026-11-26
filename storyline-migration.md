@@ -108,6 +108,16 @@ scene backup `/tmp/scenes_backup_2026-11-18`.
 
 ## Lead box / hall clock lore (13 Nov late — co-authoring mode with Carl)
 
+**BLINDNESS TIMING (Carl, 26 Nov 2026 — governs all Ch 1–2 scene work and audits):** Clive is
+**sighted through the end of Chapter 2**; The Shattering (hockey-puck accident, morning after the
+Lyle's dinner) blinds him at the chapter's close. Visual language in Ch 1–2 Clive POV is fully
+valid; the post-injury no-visual-verbs ban activates **Ch 3 onward**. Scoped in:
+CORE_TRUTH, perceptual-lens, growth-phases (Sensory Reconstruction now "Ch 2-end–5"),
+kb/styles/voice-and-prose, Story Bible, act-1, Codex Clive (blindness_scope + startingPoint +
+arc). NOTE: two whispers trees (~/Documents and G-DRIVE) must be edited **together** — verified
+kept in sync except when I split an edit batch across them (26 Nov incident, reconciled);
+G-DRIVE is canonical.
+
 **ESCALATION LAW (Carl, governs ALL scene edits):** story opens grounded — dissolving
 sexual relationship finding its exit; The Shattering is catalyst; lore objects (clock,
 lead box, papyrus, porphyry) are set dressing early; mythic/occult minimal to start,

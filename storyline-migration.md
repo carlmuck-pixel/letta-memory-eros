@@ -106,6 +106,24 @@ script's own repo; PyYAML dependency bootstraps into `work/.venv` (created on dr
 `work/storyline_registry/`. Verified all launch modes identical (140/96/25/2) 18 Nov; pre-run
 scene backup `/tmp/scenes_backup_2026-11-18`.
 
+**NICK HARDAWAY PROFESSION (Carl, 26 Nov 2026):** Nick **IS a landscaper — landscape architect,
+founder/principal designer of his own high-end landscaping firm** (evidence: kb/canon/work/
+chapter-13-extraction.md, chapter-25-extraction.md, act-2b/act-3; manuscript Ch 13 lifestyle
+shoots, Ch 13 "mowers and shovels… It's art" reveal; Ch 25 Monica scans for his "hand").
+Design philosophy = rewilding. Ch 1.5 "landscape client" excuse was TRUE (Clive assumed
+otherwise); Ch 1 "Mulch?" dismissal is deliberate irony paying off Ch 13. Superseded labels
+(consolidation artifacts, removed from Codex/vocab/act-1): "personal trainer" (existed only in
+act-1.md), "part-time street photographer" (existed only in old kb sheet — survives as hobby
+quirk only). Updated: Codex Nick (occupation/dossier/accomplishments/formativeMemories/
+custom.profession/sources), kb/vocab.md, kb/canon/act-1.md, old kb sheet (appended canon
+section), both trees synced; validator baseline unchanged 140/96/25/2. **AWAITING CARL:**
+upbringing contradiction — Ch 13 extraction "Cambridge upbringing; parents' landscaping
+business; Trinity College WITH CLIVE; failed 3-month architecture career" vs Codex/old-sheet
+"rough neighborhood childhood; hockey as survival; grammar school 1990" (and "Trinity with
+Clive" conflicts with Clive's Winchester→American-college record). Recommendation: rough
+childhood + hockey route into Cambridge for Nick alone, family landscaping trade kept,
+drop "Trinity with Clive." Menu presented 26 Nov.
+
 ## Lead box / hall clock lore (13 Nov late — co-authoring mode with Carl)
 
 **BLINDNESS TIMING (Carl, 26 Nov 2026 — governs all Ch 1–2 scene work and audits):** Clive is

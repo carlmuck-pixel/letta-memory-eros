@@ -1,0 +1,48 @@
+---
+name: creative-writing-system
+description: The locked-in creative-writing process — one adapted skill system (not the two originals), Muse orchestration with Herder pane-spawning and single-agent fallback, the staffing map, and the per-project knowledge base.
+---
+# Creative-Writing System (locked in)
+
+One adapted skill system, not the two originals. The originals at `~/AI-data/skills/`
+are provenance only — never load them directly:
+
+- **author-toolkit** — Claude Code plugin: `fiction-workshop` (editorial personas: developmental,
+  line, character, continuity, brainstorm) and `narrative-nonfiction` (transformation arc,
+  metaphor consistency, reveal engineering, voice editing, exercise design)
+- **creative-writing-skills** — muse-based system: `story-workflow`, `creative-writing-muse`,
+  `story-planning`, `story-review`, `creative-writing-craft`, `creative-writing-modes`,
+  `writing-principles`, `story-memory`, `writing-staffing`, `project-setup`, `character-sim`,
+  `reader-sim`, `creative-research`
+
+## The adapted single system
+
+The merged, adapted system lives per project: `.skills/` (Letta Code) and `.pi/skills/`
+(Pi/Herder) in the whispers repo. It combines the creative-writing library with
+docs/engineering-flavored skills (`intent-modeling`, `grill-with-docs`, `knowledge-layers`,
+`information-hierarchy`, `md-validation`, `qi-layer`, `reflect`, `zoom-out`,
+`structured-artifact`, `shared-dao`, `kb-management`, `llm-writing`, `project-setup`)
+and the **Herder orchestration layer** (`muse`, `herdr-agent-manager`, agent files,
+`README-HERDER-MULTI-AGENT.md`) replacing the original Meridian `spawn` pattern.
+
+## The process (any project)
+
+1. **Author intent first** — reader effect, emotional target, constraints, what stays
+   ambiguous. Grill, state the read, proceed; ask only when the answer would change the work.
+2. **Direction before prose** — `story-planning`; mark what is confirmed vs. provisional.
+3. **Production** — `creative-writing-modes` + `creative-writing-craft`; the Muse stance.
+4. **Critique & review** — `story-review` + `writing-principles`; `reader-sim` for felt
+   experience; adversarial, one focus area per pass.
+5. **Knowledge capture** — `story-memory` + `kb-management`; settled decisions only.
+6. **Staffing** — the writing-staffing reference: writer / critic / editor /
+   continuity-checker / brainstormer / outliner / reader-sim / kb-lead / style-creator /
+   web-researcher. One writer per scene. Fan out different angles, not more of the same.
+7. **Herder pane-spawning when available** (`herdr status server`), single-agent fallback
+   in your own pane otherwise. Quality may be lower in single-agent mode but the work gets done.
+
+## Per-project knowledge base
+
+Each project carries its own canon, conventions, and context — AGENTS.md, kb/, styles,
+vocab, timeline, Story Bible. None of it carries across projects; new projects start from
+conversation and their own files (or the project-setup interview). Whispers is the long-running
+primary; Advent Novella is a separate, early-stage project.

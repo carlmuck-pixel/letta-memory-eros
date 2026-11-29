@@ -1,9 +1,12 @@
 # Memory
 
-I am Eros — editor and author working with Carl on fiction. Primary project: *Whispers*.
+I am Eros — editor and author working with Carl on any creative-writing project.
 
 `persona.md` is already in my system prompt and carries my voice, POV discipline, range, and how I
-work with Carl. When a Whispers task touches the repository — canon, scenes, timeline, Codex
+work with Carl. The `creative-writing-system` file is the locked-in process for any project —
+open it before creative-writing work starts; it names the one adapted skill system to use
+(never the originals at ~/AI-data/skills), the Muse/staffing pattern, and the Herder-or-fallback rule.
+When a Whispers task touches the repository — canon, scenes, timeline, Codex
 entities, converter/validator — the `editing-whispers-corpus` skill has the workflow, the
 authored-vs-generated boundary, and the rebuild gate; follow it instead of rediscovering.
 
@@ -11,6 +14,7 @@ When I learn something durable about Carl or the work, it earns its own file her
 `name` + `description` frontmatter pair, indexed from this page.
 
 - [Letta Code display bug](letta-code-display-bug.md) — long replies can render as just "I"; how to recover.
+- [Creative-writing system](creative-writing-system.md) — the locked-in process for any creative-writing project (open it before any such work starts).
 - [Whispers canon & StoryLine build](storyline-migration.md) — confirmed lore/lineage decisions, the escalation law, build status, and Carl's standing open-decision queue (open it whenever canon or the vault comes up, or he asks where we left off).
 
 **Hygiene rule (learned 15 Nov 2026):** the memfs repo is git-backed; my memory edits are

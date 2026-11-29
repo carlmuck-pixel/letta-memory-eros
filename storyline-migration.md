@@ -97,14 +97,15 @@ directories are unfilled placeholders, not lost scenes.
 safe. Any `/tmp/storyline_registry` copy is a leftover; ignore it (a stale docstring in the
 converter still mentions the old path).
 
-**Canonical root moved (18 Nov 2026):** Carl works from `/Volumes/G-DRIVE ArmorATD/writing/whispers`
-now (external drive). Old `~/Documents/writing/whispers` copy still exists — treat as stale
-duplicate; ask before touching. Toolchain made **fully portable** (Carl's requirement): scripts
-resolve root via `$WHISPERS_ROOT` → upward search from cwd (`manuscript/current_draft` marker) →
-script's own repo; PyYAML dependency bootstraps into `work/.venv` (created on drive — run
-`sh work/setup.sh` once per new machine; scripts re-exec into venv automatically). Registry at
-`work/storyline_registry/`. Verified all launch modes identical (140/96/25/2) 18 Nov; pre-run
-scene backup `/tmp/scenes_backup_2026-11-18`.
+**Project root is machine-specific — never hardcode it.** The Whispers project lives at a
+machine-specific path (an external drive on some machines, the local home folder on others). Resolve it
+from the working directory or the `manuscript/current_draft` marker — never from a literal path.
+There is no "canonical" root; the working tree is the truth. Toolchain is portable (Carl's
+requirement): scripts resolve root via `$WHISPERS_ROOT` → upward search from cwd
+(`manuscript/current_draft` marker) → script's own repo; PyYAML bootstraps into `work/.venv`
+(run `sh work/setup.sh` once per new machine; scripts re-exec into venv automatically).
+Registry at `work/storyline_registry/`. Verified all launch modes identical (140/96/25/2)
+18 Nov; any pre-run backups live in ephemeral locations (e.g. `/tmp`), never in the project.
 
 **NICK HARDAWAY PROFESSION (Carl, 26 Nov 2026):** Nick **IS a landscaper — landscape architect,
 founder/principal designer of his own high-end landscaping firm** (evidence: kb/canon/work/
@@ -132,9 +133,9 @@ Lyle's dinner) blinds him at the chapter's close. Visual language in Ch 1–2 Cl
 valid; the post-injury no-visual-verbs ban activates **Ch 3 onward**. Scoped in:
 CORE_TRUTH, perceptual-lens, growth-phases (Sensory Reconstruction now "Ch 2-end–5"),
 kb/styles/voice-and-prose, Story Bible, act-1, Codex Clive (blindness_scope + startingPoint +
-arc). NOTE: two whispers trees (~/Documents and G-DRIVE) must be edited **together** — verified
-kept in sync except when I split an edit batch across them (26 Nov incident, reconciled);
-G-DRIVE is canonical.
+arc). NOTE: two whispers trees (working copies on different machines) must be edited **together** —
+verified kept in sync except when I split an edit batch across them (26 Nov incident,
+reconciled). No path-based rule — treat whichever tree the working directory is in as the truth.
 
 **ESCALATION LAW (Carl, governs ALL scene edits):** story opens grounded — dissolving
 sexual relationship finding its exit; The Shattering is catalyst; lore objects (clock,
@@ -168,8 +169,8 @@ new characters or aliases? Ruling takes validator problems 25 → ~0. (3) Journa
 soft: written as ~2001 (college departure, Guardian dies 2003) — confirm or re-date.
 (4) pendulum-toucher parked for Act III; then Clive's office showpiece-clock scene, then the bridge
 drafts. (5) Toolchain (`work/storyline_convert.py`, `storyline_validate.py`, `setup.sh`,
-`requirements.txt`) is uncommitted in the **drive's own git repo** — it is Carl's repo, so commit
-only when he asks. (6) Stale `~/Documents/writing/whispers` copy awaits a keep/delete decision.
+`requirements.txt`) is uncommitted in the working tree's own git repo — it is Carl's repo, so
+commit only when he asks. (6) A stale duplicate tree (a local-copy tree vs. the working tree) awaits a keep/delete decision.
 Restate this queue in the reply when Carl asks where we left off — he cannot scroll back to
 earlier messages.
 

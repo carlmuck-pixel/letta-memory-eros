@@ -11,8 +11,11 @@ source and are rebuilt, never hand-patched into generated output.
 
 ## Locate the repo
 
-- Canonical root (Nov 2026): `/Volumes/G-DRIVE ArmorATD/writing/whispers` (external drive).
-- `~/Documents/writing/whispers` is a stale duplicate — confirm with Carl before touching or deleting it.
+- The project root is machine-specific — an external drive on some machines, the local home
+  folder on others. Never hardcode a path to it. Resolve it from the working directory or the
+  `manuscript/current_draft` marker; scripts do this themselves.
+- A stale duplicate tree (a local-copy tree vs. the working tree) may exist — confirm with Carl
+  before touching or deleting it.
 - Scripts resolve the root themselves: `$WHISPERS_ROOT` first, else the nearest ancestor containing
   `manuscript/current_draft` + `obsidian-story-line` (searched upward from cwd), else the repo
   holding the script. Run scripts from anywhere inside the repo; never hardcode absolute paths in
@@ -20,7 +23,7 @@ source and are rebuilt, never hand-patched into generated output.
 - One-time per machine: `sh work/setup.sh` (creates `work/.venv` with PyYAML, the only dependency).
   Scripts re-exec into that venv automatically; otherwise a stock `python3` is enough.
 - `AGENTS.md` at the repo root is the authoritative conventions file. `pi-PROJECT.md` is the
-  human-readable spec and still names the old `~/Documents` path — ignore that line.
+  human-readable spec and still names a machine-specific path — ignore that line.
 
 ## Source of truth vs. generated
 
@@ -78,10 +81,11 @@ Then rebuild (below) and commit memory.
 
 ```bash
 cd "$WHISPERS_ROOT"   # or anywhere inside the repo
-cp -r obsidian-story-line/whispers/StoryLine/Whispers/Scenes /tmp/scenes_backup_today
+BACKUP_DIR="$(mktemp -d)/scenes_backup"
+cp -r obsidian-story-line/whispers/StoryLine/Whispers/Scenes "$BACKUP_DIR"
 python3 work/storyline_convert.py          # add --dry-run to preview
 python3 work/storyline_validate.py
-diff -rq /tmp/scenes_backup_today obsidian-story-line/whispers/StoryLine/Whispers/Scenes
+diff -rq "$BACKUP_DIR" obsidian-story-line/whispers/StoryLine/Whispers/Scenes
 ```
 
 - Never rewrite the converter or validator — re-run them. They encode the confirmed conversion

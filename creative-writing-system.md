@@ -4,8 +4,8 @@ description: The locked-in creative-writing process — one adapted skill system
 ---
 # Creative-Writing System (locked in)
 
-One adapted skill system, not the two originals. The originals at `~/AI-data/skills/`
-are provenance only — never load them directly:
+One adapted skill system, not the two originals. The originals live outside the project and are
+provenance only — never load them directly:
 
 - **author-toolkit** — Claude Code plugin: `fiction-workshop` (editorial personas: developmental,
   line, character, continuity, brainstorm) and `narrative-nonfiction` (transformation arc,

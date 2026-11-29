@@ -46,3 +46,10 @@ Each project carries its own canon, conventions, and context — AGENTS.md, kb/,
 vocab, timeline, Story Bible. None of it carries across projects; new projects start from
 conversation and their own files (or the project-setup interview). Whispers is the long-running
 primary; Advent Novella is a separate, early-stage project.
+
+**Standalone projects (29 Nov 2026):** Advent Novella is now a standalone project at
+`Writing/advent-novella/` (sibling of the Whispers repo): own vault, own git repo (205 files
+staged, uncommitted — Carl commits), own system (skills/agents copied from the adapted system).
+The Whispers vault still holds a **duplicate** Advent Novella copy (left in place by Carl's
+request; Whispers vault's activeProjectFile was reset to `StoryLine/Whispers/Whispers.md`).
+Before drafting in Advent Novella, Carl should decide whether to remove the duplicate.

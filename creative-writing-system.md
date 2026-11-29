@@ -53,3 +53,8 @@ staged, uncommitted — Carl commits), own system (skills/agents copied from the
 The Whispers vault still holds a **duplicate** Advent Novella copy (left in place by Carl's
 request; Whispers vault's activeProjectFile was reset to `StoryLine/Whispers/Whispers.md`).
 Before drafting in Advent Novella, Carl should decide whether to remove the duplicate.
+
+**Two-host setup:** Carl works on two hosts (a Mac Studio clone and this local one) and sets up
+the cross-host sync himself; he only works in one host at a time. Machine-specific session state
+(`.letta/settings.local.json`, `.claude/settings.local.json`) is untracked and must never be
+committed, and no machine-specific absolute path belongs anywhere in the system.

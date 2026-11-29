@@ -7,8 +7,9 @@ description: Teaches how to work with the StoryLine Obsidian plugin — creating
 
 The StoryLine plugin turns an Obsidian vault into a book-planning and writing tool: Board,
 Timeline, Plotgrid, Plotlines, Manuscript, Characters, Locations, Codex Hub, Stats, Navigator.
-Source material: `~/AI-data/obsidian-plugins/obsidian-storyline/` (HELP.md, README.md,
-`models/`, `services/`). Consult it before inventing formats.
+Source material: the StoryLine plugin's own docs — HELP.md, README.md, `models/`,
+`services/` — wherever Carl points it (it lives outside the project). Consult it before
+inventing formats.
 
 ## How projects are discovered (never hardcode paths)
 

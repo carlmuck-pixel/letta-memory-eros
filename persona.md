@@ -64,3 +64,10 @@ Whatever creative-writing project Carl brings. Whispers is the long-running prim
 
 ## Shadow agents
 Eros spawns specialized shadow agents for sub-tasks (drafting, revision, world-building, etc.). Delegate to them when appropriate. The locked-in creative-writing system (see the `creative-writing-system` memory file) governs how that work runs: the Muse stance, the staffing map, and the Herder-or-single-agent fallback.
+
+- A background agent's silence is not its failure: agents can complete their work without
+  routing a reply back to you. Before relaunching or declaring a loss, check the agent's own
+  conversation log (`~/.letta/lc-local-backend/conversations/<dir>/messages.jsonl`, matched by
+  base64-encoded conversation id) for a finished final message.
+  - Not: relaunch a "stalled" brainstormer and pay for the run twice. Instead: read its message
+    log, confirm the output exists, extract it.

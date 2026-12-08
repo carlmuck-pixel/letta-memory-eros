@@ -14,6 +14,11 @@ description: Carl's local inference fleet — llama-swap endpoint, model quirks 
 - Conversation `model_settings`: `max_tokens: 32000`, `context_window_limit: 128000`.
 - Forked subagents inherit ~35k tokens of conversation context — any model served with n_ctx
   below ~48k cannot take a fork at all (hard 400 `exceed_context_size_error`).
+- The forked prompt itself is capped at **2000 characters**. The fork already carries the
+  conversation, so send only the go, what done looks like, and what to read — not background.
+- Carl's preference (8 Dec 2026): spawn agents on the openai-compatible fleet, **Hemmingway
+  preferred**; working register mapping — Hemmingway 1.5 for humour, Hemmingway-1-heretic for
+  dark, Gutenberg for sensual/somatic (uncensored fine-tune).
 
 ## Benchmark history — `~/source/model_test/`
 - `run_model_sweeps.py`, `new-arena.py`, `resumable.py`: sweep scripts; send
@@ -38,13 +43,17 @@ description: Carl's local inference fleet — llama-swap endpoint, model quirks 
   Carl's server-side `--chat-template` override (cleanest), or the oMLX copy if its
   template is thinking-free. Spark entry also has `ttl: 1800` (evicts after 30 min
   idle → first request pays a reload; this caused earlier probe "timeouts").
-- **Hemmingway-1-heretic** (`llama/Hemmingway-1-heretic`): served n_ctx=16384 — too
-  small for forked conversations. Needs n_ctx ≥48k in the llama-swap config before use.
+- **Hemmingway-1-heretic** (`llama/Hemmingway-1-heretic`): was served n_ctx=16384 (too small
+  for forks), but took a ~35k fork cleanly on 8 Dec 2026 — Carl likely raised its n_ctx.
+  Good for dark-register beats; verify ctx before assuming.
 - **Proven for forked-agent tasks**: `llama/Qwen4-35B-A3B` (262k ctx, loaded, fast);
   `m1-macbook-hemmingway/Hemmingway-1.5-Unlock-1.0-MTPLX-Optimized-Speed` (handled a
-  35k fork cleanly, two registers).
+  35k fork cleanly, two registers); `llama/Hemmingway-1-heretic` (dark register).
 - llama-swap loads/evicts models on demand; probing while subagents run causes
-  contention (empty responses under saturation — retry when quiet).
+  contention (empty responses under saturation — retry when quiet). Its `/props` endpoint
+  is NOT proxied (returns `{src, error}`) — probe models empirically via `/v1/chat/completions`.
+- Gutenberg on Spark: n_ctx≈65k, so a 63k-input fork leaves only ~2k output headroom —
+  fine for probes, tight for real work.
 
 ## Procedure when a local model run fails
 1. Read the task event log (`~/.letta/.../letta-background-*/task_N.jsonl`) — last entry

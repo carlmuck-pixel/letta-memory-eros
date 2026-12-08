@@ -24,8 +24,8 @@ inventing formats.
   - `Codex/Characters/`, `Codex/Locations/`, `Codex/Items/`, … — entities; folder capitalized,
     frontmatter `type:` is the lowercase category (`character`, `location`, `item`, `world`, …)
   - `System/` — plugin-managed JSON (never hand-edit)
-  - `Notes/` — corkboard sticky notes
-  - `SceneNotes/` — external per-scene notes (`notesFile` frontmatter points at one)
+  - `Notes/` — project-level notes (outlines, beat sheets, corkboard notes, project reference)
+  - `SceneNotes/` — per-scene notes, one file per scene (`notesFile` frontmatter points at one)
   - `Archive/` — archived scenes (the plugin moves them; do not move by hand)
   - `Research/` — research posts
   - `Exports/` — export output
@@ -169,6 +169,25 @@ Optionally `corkboardNoteColor: '#F7E27A'`, `corkboardNoteImage: '<vault path>'`
 `corkboardNoteCaption: '<markdown with wikilinks>'`, `plotgridOrigin: '<Act/Thread>'`.
 Converting a note to a scene (plugin action) moves the file to `Scenes/` — do not move it
 by hand.
+
+### Scene notes (`SceneNotes/`)
+
+One notes file per scene — never project-level notes. The plugin creates/resolves the file
+via `getOrCreateSceneNotesFile(scene)`:
+
+- File name: `<sanitized scene title> - Notes.md` — title with `\/:*?"<>|` replaced by `-`,
+  trimmed, ≤52 chars, `Untitled` if empty; ` (N)` suffix on collision. Legacy names
+  (`<Title>.md`, `<Title> (N).md`) are migrated to this scheme on read.
+- The scene's frontmatter carries `notesFile: "<vault-relative path>"` (e.g.
+  `StoryLine/Advent Novella/SceneNotes/One - Notes.md` — relative to the vault root, not the
+  project folder). The plugin resolves the path on read and seeds a new file with the scene's
+  `notes:` body when none exists.
+- Folders are derived from the project file's location at load time — nothing hardcodes them.
+- Project-level notes (outlines, beat sheets, story bible) live in `Notes/` — do NOT move
+  them into `SceneNotes/`; the plugin only renders SceneNotes files that are linked from a
+  scene.
+- Notes files are historical records of the flags written at the time — they may describe
+  already-applied craft flags. Treat them as provenance, not a live to-do list.
 
 ### System/ — plugin-managed, do NOT hand-edit
 

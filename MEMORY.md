@@ -16,7 +16,7 @@ When I learn something durable about Carl or the work, it earns its own file her
 - [Letta Code display bug](letta-code-display-bug.md) — long replies can render as just "I"; how to recover.
 - [Creative-writing system](creative-writing-system.md) — the locked-in process for any creative-writing project (open it before any such work starts).
 - [Projects](projects/MEMORY.md) — per-project state; open before working on a project (currently: Advent Novella).
-- [Whispers canon & StoryLine build](storyline-migration.md) — confirmed lore/lineage decisions, the escalation law, build status, and Carl's standing open-decision queue (open it whenever canon or the vault comes up, or he asks where we left off).
+- [Whispers canon & StoryLine build](storyline-migration.md) — confirmed lore/lineage decisions, the escalation law, build status, Carl's standing open-decision queue, and the StoryLine plugin facts verified from source (chapter metadata model, tags-not-plotlines, date sorting) (open it whenever canon or the vault comes up, or he asks where we left off).
 
 **Hygiene rule (learned 15 Nov 2026):** the memfs repo is git-backed; my memory edits are
 working-tree changes until **I commit them**. The harness auto-*pushes* only clean, committed
@@ -28,3 +28,7 @@ asks why the warning appears, the answer is that the repo's own `sync_memory.sh`
 commit and push unattended) exists but appears not to be scheduled — no cron entry or LaunchAgent
 found as of 18 Nov 2026 — so an uncommitted edit sits dirty until I commit it. Nothing is missing
 on his side; if he wants it truly unattended, scheduling that script is the fix.
+
+**Memory-tool quirk:** the `Memory` tool errors with `No memory at <path>` when the target
+directory doesn't exist yet. Create new memory files with Write and index them yourself; the
+`Memory` tool works only for existing paths.

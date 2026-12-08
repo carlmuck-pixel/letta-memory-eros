@@ -44,15 +44,21 @@ type: storyline
 title: <Project Title>
 created: <YYYY-MM-DD>
 language: en          # BCP-47; affects word counts, readability, export
-acts: <int>
-chapters: <int>
-actLabels: [ <label>, ... ]      # optional, one per act (beat names)
-chapterLabels: [ <label>, ... ]  # optional, one per chapter
+acts: [1, 2, 3]                   # numbers of the acts defined (bare number = only that act)
+chapters: [1, 2, ...]             # numbers of the chapters defined
+actLabels: { 1: "Act 1 — Opening" }     # optional map: act → label (NOT a list)
+chapterLabels: { 1: "Opening Image" }   # optional map: chapter → label (NOT a list)
+chapterWordGoals: { 1: 5000 }     # optional map: chapter → target word count
+actDescriptions: { 1: "..." }     # optional map: act → description
+chapterDescriptions: { 1: "..." } # optional map: chapter → description
 filterPresets:                   # optional saved filters, shared across views
   - name: Act 1
     filters: { act: 1 }
 bookId: <stable UUID — never regenerate>
 ```
+The plugin parses `acts`/`chapters` via a tolerant normalizer (array, single number, or
+comma/range string); `actLabels`/`chapterLabels`/`chapterWordGoals`/`actDescriptions`/
+`chapterDescriptions` are always number→value maps.
 Body: the project's description/summary — **this is where durable brainstorming directions
 go** (see "Persistence" below). Prose, not frontmatter.
 
@@ -60,8 +66,11 @@ go** (see "Persistence" below). Prose, not frontmatter.
 
 Naming is a house convention (not plugin-enforced): `NN-MM Title.md`, NN = chapter number,
 MM = scene number within the chapter (e.g. `01-01 The Beginning.md`).
-The plugin can sync filenames from `act` + `sequence` via the command palette
-(**Synchronize scene filenames from metadata**) — that is the plugin's job, not yours.
+Do NOT run the plugin's **Synchronize scene filenames from metadata** command in a
+chapter-sequence vault — it rewrites filenames as `<act>-<sequence> Title.md` (act prefix,
+reading-order sequence), which silently destroys the chapter-sequence convention. If a vault
+follows chapter-sequence naming, rename by hand (`git mv` for tracked files, plain `mv` for
+untracked); the frontmatter (`act`/`chapter`/`sequence`) is what the plugin reads.
 
 Frontmatter (verified against the plugin's `models/Scene.ts` and HELP.md):
 
@@ -217,8 +226,10 @@ project does.
 - **Plot-hole detection**: a plugin feature (timeline gaps, character presence, plotline
   coverage, setup/payoff, structure) — check the plugin's plot-hole view rather than
   inventing your own checks.
-- **Filenames**: use the plugin's "Synchronize scene filenames from metadata" command,
-  never a manual rename script.
+- **Filenames**: chapter-sequence naming (NN-MM) is the house convention — rename by hand
+  (`git mv` for tracked files, plain `mv` for untracked). The plugin's "Synchronize scene
+  filenames from metadata" command generates `<act>-<sequence>` names and would clobber that
+  convention; do not run it in a chapter-sequence vault.
 - **Filter presets and board layout** persist in the project file and `System/` — the
   plugin owns them; don't duplicate.
 

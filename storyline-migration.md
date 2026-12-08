@@ -1,6 +1,6 @@
 ---
 name: storyline-migration
-description: Confirmed Whispers canon decisions (lore, lineage, escalation law), StoryLine migration/build status, and Carl's standing open-decision queue.
+description: Confirmed Whispers canon decisions (lore, lineage, escalation law), StoryLine migration/build status, Carl's standing open-decision queue, and StoryLine plugin facts verified from source (chapter metadata model, tags-not-plotlines, date sorting) — open for any StoryLine vault work.
 ---
 
 # Whispers → StoryLine migration decisions (Nov 13, 2026)
@@ -43,6 +43,21 @@ scene transforms — must be identical, not re-imagined per file).
   `StoryLine/Whispers/Whispers.md`, which is the layout used here.
 - Timeline view keys on `storyDate`; `timeline_mode: flashback` can be set without
   `chronologicalOrder`.
+- Scenes are the only document type; chapters are pure metadata (`act`/`chapter`/`sequence`).
+  The manuscript is the concatenation of scenes sorted act → chapter → sequence (numeric-aware)
+  with act/chapter dividers inserted on change. Act 0 = Prologue, act 99 = Epilogue. Chapter
+  display labels come from `chapterLabels: {N: "Label"}` in the project file's frontmatter
+  (a number→label map, NOT an array).
+- Plotline grouping (plotgrid/navigator/board) reads scene `tags:` — a `plotlines:` frontmatter
+  key is silently ignored (the import doc's prescription of `plotlines:` does not work).
+- `storyDate` sorting: chronological mode sorts on `chronologicalOrder` first, then raw-string
+  `localeCompare` on `storyDate` + `storyTime`. Bare month-day values sort alphabetically and
+  the validator's `parseStoryDate` returns null for year-less strings — ISO dates fix both
+  (the story can still be deliberately undated in prose; keep the year out of bodies).
+- Scene `location:` resolves against `Codex/Locations/` entries only (a scene can't honestly
+  point at a character entry as its location); `pov`/`characters` resolve against
+  `Codex/Characters/`.
+- Notes files with `type: scene` + `corkboardNote: true` render as corkboard notes.
 
 **Scene-data quirks (verified, not re-derivable cheaply):**
 - `act:` frontmatter is stale junk (ch 29–30 marked act 1) — always derive act from chapter via

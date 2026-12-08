@@ -23,14 +23,21 @@ description: Carl's local inference fleet — llama-swap endpoint, model quirks 
   plus `00_model_summary.md`.
 
 ## Model quirks (verified)
-- **Gutenberg** (`llama/nbeerbower_Gemma4-Gutenberg-31B-Heretic`, bartowski Q6_K_L):
-  NON-thinking model. Carl's Ollama sweep 400'd on effort low/medium/xhigh
-  ("does not support thinking"); only `effort: none` worked (9/9 runs, good prose,
-  temps 0.7/0.85/1.0). The llama-swap deployment nonetheless EMITS reasoning tokens
-  (probe "Say OK": 50 completion tokens, empty content) → agentic runs die on
-  `max_tokens_exceeded` (thinking eats the 32k budget). Verdict: unusable via
-  llama-swap until its server-side template/flags are fixed — and the fix is a
-  thinking-free template, NOT "reasoning low". Carl's benchmark is the authority.
+- **Gutenberg** (`llama/nbeerbower_Gemma4-Gutenberg-31B-Heretic`, Spark/DGX, Q8_0;
+  also `m1-macbook-gutenberg/Gemma4-Gutenberg-31B-Heretic-mlx-8Bit` on oMLX — untested):
+  NON-thinking model (Carl's Ollama sweep 400'd on effort low/medium/xhigh; only
+  `none` worked, 9/9 clean). The Spark's llama-swap entry serves it with `--jinja`
+  and the GGUF's embedded thinking template → it EMITS reasoning and dies on
+  `max_tokens_exceeded`. **FIX (verified 8 Dec):** `chat_template_kwargs:
+  {"enable_thinking": false}` — probe returned "OK" in 2 tokens, zero reasoning;
+  end-to-end on a 63k-token fork: 6 output tokens, stop. The harness DOES forward
+  `chat_template_kwargs` from conversation `model_settings`. The kwarg name `thinking`
+  (without enable_) is ignored. Remaining wiring question: subagents get agent-DEFAULT
+  model_settings, so per-conversation fixes don't reach them; options are agent-default
+  (smears kwarg to all models — risky if Qwen4/oMLX templates honor enable_thinking),
+  Carl's server-side `--chat-template` override (cleanest), or the oMLX copy if its
+  template is thinking-free. Spark entry also has `ttl: 1800` (evicts after 30 min
+  idle → first request pays a reload; this caused earlier probe "timeouts").
 - **Hemmingway-1-heretic** (`llama/Hemmingway-1-heretic`): served n_ctx=16384 — too
   small for forked conversations. Needs n_ctx ≥48k in the llama-swap config before use.
 - **Proven for forked-agent tasks**: `llama/Qwen4-35B-A3B` (262k ctx, loaded, fast);

@@ -45,7 +45,9 @@ description: Carl's local inference fleet — llama-swap endpoint, model quirks 
   EARLY" instruction at the top of the drafter brief** — read files → Write a full first draft
   immediately → check word count → refine with Edit. Never reason >2 turns before the first Write.
   With that instruction the agent makes healthy small tool calls and completes. Plain retries of
-  the unmodified brief fail again.
+  the unmodified brief fail again. Carl's read (8 Dec): Hemmingway-1.5-Unlocked is an **abliterated**
+  model — those can be "broken more than tuned," which fits the odd over-generation. Don't over-trust
+  it for long agentic runs; the write-early brief is the mitigation.
 
 ## Benchmark history — `~/source/model_test/`
 - `run_model_sweeps.py`, `new-arena.py`, `resumable.py`: sweep scripts; send

@@ -1,9 +1,9 @@
 ---
 name: local-model-fleet
-description: Carl's local inference fleet — llama-swap endpoint, model quirks (Gutenberg non-thinking, heretic 16k ctx), benchmark history at ~/source/model_test, and which models survive forked-agent tasks.
+description: Carl's local inference fleet — llama-swap endpoint and the local oMLX server (auth, orchestration, log reading), model quirks (Gutenberg non-thinking, Hemmingway-1.5 over-generation/loops), benchmark history at ~/source/model_test, and which models survive forked-agent tasks.
 ---
 
-# Local model fleet (verified 9 Dec 2026)
+# Local model fleet (verified 8–9 Dec 2026)
 
 ## Endpoint
 - llama-swap at `http://10.0.1.182:8080/v1` (Carl's MacBookPro-M1; server config NOT readable
@@ -34,20 +34,37 @@ description: Carl's local inference fleet — llama-swap endpoint, model quirks 
   max_model_len 262144 (most) / 1048576 (Inkling, Qwen3.8).
 - **Letta's openai-compatible provider already points here** (`~/.letta/lc-local-backend/providers/`
   auth.json → base_url http://localhost:8040). Subagents spawned with `model: openai-compatible/<id>`
-  route through this endpoint automatically — no per-call key needed.
+  route through this endpoint automatically. **As of 9 Dec 2026 oMLX requires an API key**
+  (`/v1/models` → `authentication_error`); the pre-configured provider supplies it, but raw
+  `curl` probes need the key from settings.
+- **Letta drives `/v1/chat/completions`** (verified from logs: 44× Chat completion, zero
+  text-completions; `splash_path: null`), so the chat template always applies and the splash
+  "text completions bypass the chat template / thinking budget" caveat is moot here.
+- **Benign noise:** a `GET http://127.0.0.1:<port>/status` every ~10 ms is oMLX health-checking
+  its `splash` external model-runner on a dynamic port (port changes between observations).
+  Not letta, not a runaway loop — ignore it.
 - **Orchestration rule (Carl, 8 Dec 2026):** this host has resources for ONE model loaded at a
   time. Run all versions of one model SIMULTANEOUSLY (parallel agents, same model), then move to
   the next model. Never run two different models' agents at once — the engine can't hold both.
-- **Hemmingway-1.5 subagent caveat (root-caused 8 Dec 2026):** drafter agents die with
-  `max_tokens_exceeded` when the model OVER-GENERATES — server log shows `finish_reason=length`
-  at the full 32000-token output cap (it reasons/rewrites instead of writing the file). NOT a
-  parallelism problem; a single agent can hit it too. **FIX (verified): put a "write the file
-  EARLY" instruction at the top of the drafter brief** — read files → Write a full first draft
-  immediately → check word count → refine with Edit. Never reason >2 turns before the first Write.
-  With that instruction the agent makes healthy small tool calls and completes. Plain retries of
-  the unmodified brief fail again. Carl's read (8 Dec): Hemmingway-1.5-Unlocked is an **abliterated**
-  model — those can be "broken more than tuned," which fits the odd over-generation. Don't over-trust
-  it for long agentic runs; the write-early brief is the mitigation.
+- **Hemmingway-1.5-Unlocked subagent caveat (root-caused over 8–9 Dec 2026; Carl dropped this
+  model):** drafter agents OVER-GENERATE — `finish_reason=length` at the 32000-token output cap,
+  or loop forever: repeated no-op Edits (`old_string and new_string are exactly the same`) or
+  rewrite-and-count loops (rewrite same draft, count words, still short, repeat). Root cause: the
+  model writes a ~430–560-word first draft, then the "reach N words" instruction drives an
+  expand-loop it cannot escape; thinking was also enabled at the serving level, adding reasoning
+  tokens. **FIX (verified 9 Dec): disable thinking where subagents inherit it (oMLX serving/
+  agent-default, NOT per-conversation) + one-shot brief** — compose the target word count in a
+  single Write, no word-count check, no Edit iteration. That turned 35-minute / 90k+-context runs
+  into ~40 s / ~14k. **But a new failure appeared: with thinking off the agent completed and
+  emitted the scene as reply text while the Write calls never landed — nothing on disk.** So a
+  completed run is never proof of a deliverable: check the output file's size/timestamp before
+  reporting success. Abliterated context (Carl): abliterated models "can be broken more than
+  tuned." Don't over-trust Hemmingway-1.5-Unlocked for agentic runs; if reused, combine one-shot
+  brief + thinking-off + post-run disk verification.
+- **Reading oMLX chat logs:** `prompt:` is the INPUT token count for that turn. A ballooning
+  `prompt:` (90k+) is a symptom of a loop, not an independent bug — a productive drafter writes
+  in 3–4 turns and stays under ~25k. Context and output share the 128k window: as `prompt:`
+  climbs, `max_tokens` headroom shrinks (110k prompt → ~13k output left).
 
 ## Benchmark history — `~/source/model_test/`
 - `run_model_sweeps.py`, `new-arena.py`, `resumable.py`: sweep scripts; send

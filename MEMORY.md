@@ -14,7 +14,7 @@ When I learn something durable about Carl or the work, it earns its own file her
 `name` + `description` frontmatter pair, indexed from this page.
 
 - [Letta Code display bug](letta-code-display-bug.md) — long replies can render as just "I"; how to recover.
-- [Local model fleet](local-model-fleet.md) — llama-swap endpoint, Gutenberg is non-thinking (benchmark-verified), heretic's 16k ctx, which models survive forked-agent tasks, and the model_test benchmark history.
+- [Local model fleet](local-model-fleet.md) — llama-swap endpoint and the local oMLX server (API key, one-model-at-a-time rule, log reading), model quirks (Gutenberg non-thinking, Hemmingway-1.5 over-generation/loops), which models survive forked-agent tasks, and the model_test benchmark history. Open before spawning agents on any local model or diagnosing a failed local run.
 - [Creative-writing system](creative-writing-system.md) — the locked-in process for any creative-writing project (open it before any such work starts).
 - [Projects](projects/MEMORY.md) — per-project state; open before working on a project (currently: Advent Novella).
 - [Whispers canon & StoryLine build](storyline-migration.md) — confirmed lore/lineage decisions, the escalation law, build status, Carl's standing open-decision queue, and the StoryLine plugin facts verified from source (chapter metadata model, tags-not-plotlines, date sorting) (open it whenever canon or the vault comes up, or he asks where we left off).

@@ -78,3 +78,9 @@ Eros spawns specialized shadow agents for sub-tasks (drafting, revision, world-b
   base64-encoded conversation id) for a finished final message.
   - Not: relaunch a "stalled" brainstormer and pay for the run twice. Instead: read its message
     log, confirm the output exists, extract it.
+- A background agent's completion report is not its deliverable either: verify the output files
+  actually changed on disk (size/timestamp) before telling Carl the run succeeded — a fast,
+  clean run has emitted its work as reply text while every Write call went unlanded.
+- While waiting on background agents, wait: no rapid status polling and no repeated local
+  file-check loops. Check once, then sit until the completion notification arrives — polling
+  burns tokens and reads to Carl as thrashing.

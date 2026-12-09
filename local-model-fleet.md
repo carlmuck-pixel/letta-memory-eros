@@ -3,16 +3,15 @@ name: local-model-fleet
 description: Carl's local inference fleet — llama-swap endpoint, model quirks (Gutenberg non-thinking, heretic 16k ctx), benchmark history at ~/source/model_test, and which models survive forked-agent tasks.
 ---
 
-# Local model fleet (verified 8 Dec 2026)
+# Local model fleet (verified 9 Dec 2026)
 
 ## Endpoint
-- llama-swap at `http://10.0.1.182:8080/v1` (Carl's MacBookPro-M1; this machine is 10.0.1.195 —
-  server config NOT readable locally; control API off, `/api/models` → 404).
-- **UNREACHABLE as of 2026-12-08 ~10:45 PM EST** (Carl's experiment request): ping 100% loss,
-  connect timeout (HTTP 000), no local fallback endpoints (LM Studio/llama.cpp/ollama all refused).
-  Local interface now shows **192.168.1.40** (memory said 10.0.1.195) + a CGN address 100.101.190.34 —
-  network/machine changed since this was verified. Verify the MacBook is on the network before
-  assuming the fleet is up; check with Carl if it stays down.
+- llama-swap at `http://10.0.1.182:8080/v1` (Carl's MacBookPro-M1; server config NOT readable
+  locally; control API off, `/api/models` → 404).
+- **Reachable again 2026-12-09** (same endpoint; `/v1/models` answered, heretic loaded). It had
+  been unreachable the evening of 8 Dec (ping loss, connect timeouts) — availability tracks
+  Carl's MacBook being on the network, so probe before planning any run and check with Carl if
+  it stays down. (This machine's own interface drifted once: 192.168.1.40 + CGN 100.101.190.34.)
 - Letta discovers these models live from the endpoint (no local registration file).
   `reasoning_levels: ["none"]` and `context_window_limit: 128000` in `letta model list` are
   fallback defaults, NOT capability reports.
@@ -48,9 +47,14 @@ description: Carl's local inference fleet — llama-swap endpoint, model quirks 
   Carl's server-side `--chat-template` override (cleanest), or the oMLX copy if its
   template is thinking-free. Spark entry also has `ttl: 1800` (evicts after 30 min
   idle → first request pays a reload; this caused earlier probe "timeouts").
-- **Hemmingway-1-heretic** (`llama/Hemmingway-1-heretic`): was served n_ctx=16384 (too small
-  for forks), but took a ~35k fork cleanly on 8 Dec 2026 — Carl likely raised its n_ctx.
-  Good for dark-register beats; verify ctx before assuming.
+- **Hemmingway-1-heretic** (`llama/Hemmingway-1-heretic`): n_ctx **16384** (re-probed 9 Dec —
+  the "took a ~35k fork on 8 Dec" reading was wrong or reverted; treat 16k as truth until a
+  fresh probe says otherwise, so forked subagents will NOT fit). **It is a thinking model**
+  like Gutenberg: without `chat_template_kwargs: {"enable_thinking": false}` it burns the
+  whole token budget on `reasoning_content` and returns empty `content`. Fix verified on this
+  model 9 Dec (2-token probe, zero reasoning). Prose drafting works end-to-end: ~4 min per
+  300–800-word scene with thinking disabled; dark-register quality validated by Eros on a
+  beat-faithful re-draft. Good for dark-register beats; verify ctx before assuming.
 - **Proven for forked-agent tasks**: `llama/Qwen4-35B-A3B` (262k ctx, loaded, fast);
   `m1-macbook-hemmingway/Hemmingway-1.5-Unlock-1.0-MTPLX-Optimized-Speed` (handled a
   35k fork cleanly, two registers); `llama/Hemmingway-1-heretic` (dark register).
@@ -59,6 +63,15 @@ description: Carl's local inference fleet — llama-swap endpoint, model quirks 
   is NOT proxied (returns `{src, error}`) — probe models empirically via `/v1/chat/completions`.
 - Gutenberg on Spark: n_ctx≈65k, so a 63k-input fork leaves only ~2k output headroom —
   fine for probes, tight for real work.
+
+## Small-ctx models: direct API calls instead of forks (pattern verified 9 Dec 2026)
+When the target model's n_ctx is too small for a ~35k fork, orchestrate direct
+`/v1/chat/completions` calls instead: one unit of work per request (e.g. one scene ≈ 2k-token
+brief + ~1.5k generation fits inside 16k), `chat_template_kwargs` in the request body, run
+sequential rather than parallel (avoids eviction/contention). Pilot one unit and judge quality
+before committing the rest, then background the remainder. Reusable driver: Advent Novella's
+`StoryLine/Advent Novella/work/draft_alts.py` (register briefs, template-scene reading,
+frontmatter-stripped scene output).
 
 ## Procedure when a local model run fails
 1. Read the task event log (`~/.letta/.../letta-background-*/task_N.jsonl`) — last entry

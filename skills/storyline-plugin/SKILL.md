@@ -106,6 +106,19 @@ Frontmatter (verified against the plugin's `models/Scene.ts` and HELP.md):
 | `beatsheet` | Beat-sheet template name | `save-the-cat` |
 | `created` / `modified` | Dates | `2026-11-29` |
 
+**Stub scenes** (un-drafted, beat-level) — the vault's house pattern:
+
+- Frontmatter: `type: scene`, `title`, `id` (fresh UUID — never reuse), `status: idea`,
+  `created`, `act`, `chapter`, `sequence`, `pov` (wikilink), `storyDate`, `storyTime`, `tags`
+  — **no** `wordcount`/`charcount`/`modified` (those belong to drafted scenes) and no
+  `characters` list until the scene is drafted.
+- Body: the beat content — a short sketch of the scene's moves (what happens, what is
+  withheld, what it sets up), using `[[wikilinks]]` for characters and locations. This is
+  the planning content that grows into prose.
+- `storyDate` is the internal story date (the vault's story year, not the calendar year);
+  `storyTime` is the story-time of the scene (e.g. `Evening`).
+- Tags follow the vault's plotline/theme vocabulary (e.g. `[Romance, Cottage, Her-Interior]`).
+
 Body: planning sketch or prose. Use `[[wikilinks]]` for characters and locations — the
 plugin detects them for the Codex Hub, Relationship Map, and Story Graph.
 
@@ -182,6 +195,10 @@ via `getOrCreateSceneNotesFile(scene)`:
   `StoryLine/Advent Novella/SceneNotes/One - Notes.md` — relative to the vault root, not the
   project folder). The plugin resolves the path on read and seeds a new file with the scene's
   `notes:` body when none exists.
+- **Link back and forth**: the scene links forward via `notesFile:`; the notes body should
+  link back — a wikilink to the scene's title/path at the top (e.g. `Linked to [[02-04 Six]]`).
+  This makes both directions discoverable in the file explorer. Hand-created notes files for
+  stubs are fine — the plugin resolves existing files by name and does not overwrite them.
 - Folders are derived from the project file's location at load time — nothing hardcodes them.
 - Project-level notes (outlines, beat sheets, story bible) live in `Notes/` — do NOT move
   them into `SceneNotes/`; the plugin only renders SceneNotes files that are linked from a

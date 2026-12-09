@@ -122,6 +122,14 @@ Frontmatter (verified against the plugin's `models/Scene.ts` and HELP.md):
 Body: planning sketch or prose. Use `[[wikilinks]]` for characters and locations — the
 plugin detects them for the Codex Hub, Relationship Map, and Story Graph.
 
+**Wikilink conventions:**
+- Wikilinks point at files, never at concepts — `[[Five - Notes]]`, not `[[Five - Notes.md]]`
+  (no `.md` extension), and never a wikilink to something that is not a file (a book title, a
+  concept, a phrase). Non-file references use plain text or italics.
+- Validate before declaring done: parse the frontmatter, resolve every `notesFile:` path, and
+  check every wikilink against the vault's actual files (a short script — no Obsidian required).
+  A broken or extension-suffixed link reads fine in a listing and silently fails in the vault.
+
 **Status progression:** `idea` → `outlined` → `draft` → `written` → `revised` → `final`
 (custom statuses can be added in Settings; those may be added as `status: <custom>`).
 
@@ -205,6 +213,10 @@ via `getOrCreateSceneNotesFile(scene)`:
   scene.
 - Notes files are historical records of the flags written at the time — they may describe
   already-applied craft flags. Treat them as provenance, not a live to-do list.
+  - The exception: for a beat-level stub (status `idea`), the SceneNote carries **live planning
+    content** — that scene's beats, rulings, open points, wikilinks to the amplifying notes —
+    not provenance. Same file role, different content; when the stub is drafted, its notes file
+    naturally becomes provenance.
 
 ### System/ — plugin-managed, do NOT hand-edit
 

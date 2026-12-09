@@ -1,6 +1,6 @@
 ---
 name: Advent Novella project
-description: State of the standalone Advent Novella project (Writing/advent-novella/) — no-year convention, chapter-sequence naming, SceneNotes convention, POV bounce rule, settled Cottage dual-entity convention, Feast-scene proposal menu awaiting Carl's ruling, git history, and open canon calls.
+description: State of the standalone Advent Novella project (Writing/advent-novella/) — no-year convention, chapter-sequence naming, SceneNotes convention, POV bounce rule, settled Cottage dual-entity convention, Feast-scene ruling round (4-scene structure materialized as stubs, numbering resolved), git history, and open canon calls.
 ---
 
 - Standalone project at `Writing/advent-novella/` (sibling of the Whispers repo). Self-contained Obsidian vault; its StoryLine project lives at `StoryLine/Advent Novella/` (project file `Advent Novella.md`, `type: storyline`).

@@ -38,9 +38,14 @@ description: Carl's local inference fleet — llama-swap endpoint, model quirks 
 - **Orchestration rule (Carl, 8 Dec 2026):** this host has resources for ONE model loaded at a
   time. Run all versions of one model SIMULTANEOUSLY (parallel agents, same model), then move to
   the next model. Never run two different models' agents at once — the engine can't hold both.
-- **Hemmingway-1.5 subagent caveat:** one of three parallel drafters died with
-  `max_tokens_exceeded` (same model, same prompt shape as survivors). Retrying the failed version
-  is the fix; consider trimming the drafter brief or lowering max_tokens if it recurs.
+- **Hemmingway-1.5 subagent caveat (root-caused 8 Dec 2026):** drafter agents die with
+  `max_tokens_exceeded` when the model OVER-GENERATES — server log shows `finish_reason=length`
+  at the full 32000-token output cap (it reasons/rewrites instead of writing the file). NOT a
+  parallelism problem; a single agent can hit it too. **FIX (verified): put a "write the file
+  EARLY" instruction at the top of the drafter brief** — read files → Write a full first draft
+  immediately → check word count → refine with Edit. Never reason >2 turns before the first Write.
+  With that instruction the agent makes healthy small tool calls and completes. Plain retries of
+  the unmodified brief fail again.
 
 ## Benchmark history — `~/source/model_test/`
 - `run_model_sweeps.py`, `new-arena.py`, `resumable.py`: sweep scripts; send

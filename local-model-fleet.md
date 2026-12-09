@@ -24,6 +24,24 @@ description: Carl's local inference fleet — llama-swap endpoint, model quirks 
   preferred**; working register mapping — Hemmingway 1.5 for humour, Hemmingway-1-heretic for
   dark, Gutenberg for sensual/somatic (uncensored fine-tune).
 
+## LOCAL oMLX server (this machine) — WORKING 8 Dec 2026 ~11 PM
+- `http://localhost:8040/v1` — oMLX server running on THIS host (not the MacBook fleet).
+  Server config: `~/.omlx/settings.json` (auth.api_key is there — do not hardcode; read it when needed).
+  Models: `~/.omlx/model_settings.json`, weights under `~/.omlx/models/`.
+- Serves (from `/v1/models`): Hemmingway-1-oQ8e-mtp, Hemmingway-1.5-Unlocked-Core-MTP-{BF16,
+  Q4_K_M, Q5_K_M, Q8_0}, Hemmingway-1.5-oQ8e-mtp, Inkling-2-Mini-oQ4e-mtp, Inkling-2-Mini-DFlash2,
+  Qwen3.6-27B-MLX-oQ4, Qwen3.8-27B-DFlash2, Fastino-Nemotron, Ripple-65B, gemma-4-12B.
+  max_model_len 262144 (most) / 1048576 (Inkling, Qwen3.8).
+- **Letta's openai-compatible provider already points here** (`~/.letta/lc-local-backend/providers/`
+  auth.json → base_url http://localhost:8040). Subagents spawned with `model: openai-compatible/<id>`
+  route through this endpoint automatically — no per-call key needed.
+- **Orchestration rule (Carl, 8 Dec 2026):** this host has resources for ONE model loaded at a
+  time. Run all versions of one model SIMULTANEOUSLY (parallel agents, same model), then move to
+  the next model. Never run two different models' agents at once — the engine can't hold both.
+- **Hemmingway-1.5 subagent caveat:** one of three parallel drafters died with
+  `max_tokens_exceeded` (same model, same prompt shape as survivors). Retrying the failed version
+  is the fix; consider trimming the drafter brief or lowering max_tokens if it recurs.
+
 ## Benchmark history — `~/source/model_test/`
 - `run_model_sweeps.py`, `new-arena.py`, `resumable.py`: sweep scripts; send
   `reasoning_budget` + `reasoning_effort` in the request extra-body, read

@@ -8,6 +8,11 @@ description: Carl's local inference fleet — llama-swap endpoint, model quirks 
 ## Endpoint
 - llama-swap at `http://10.0.1.182:8080/v1` (Carl's MacBookPro-M1; this machine is 10.0.1.195 —
   server config NOT readable locally; control API off, `/api/models` → 404).
+- **UNREACHABLE as of 2026-12-08 ~10:45 PM EST** (Carl's experiment request): ping 100% loss,
+  connect timeout (HTTP 000), no local fallback endpoints (LM Studio/llama.cpp/ollama all refused).
+  Local interface now shows **192.168.1.40** (memory said 10.0.1.195) + a CGN address 100.101.190.34 —
+  network/machine changed since this was verified. Verify the MacBook is on the network before
+  assuming the fleet is up; check with Carl if it stays down.
 - Letta discovers these models live from the endpoint (no local registration file).
   `reasoning_levels: ["none"]` and `context_window_limit: 128000` in `letta model list` are
   fallback defaults, NOT capability reports.

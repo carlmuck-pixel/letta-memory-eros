@@ -96,7 +96,15 @@ description: Carl's local inference fleet — llama-swap endpoint and the local 
   whole token budget on `reasoning_content` and returns empty `content`. Fix verified on this
   model 9 Dec (2-token probe, zero reasoning). Prose drafting works end-to-end: ~4 min per
   300–800-word scene with thinking disabled; dark-register quality validated by Eros on a
-  beat-faithful re-draft. Good for dark-register beats; verify ctx before assuming.
+  beat-faithful re-draft. Good for dark-register beats; verify ctx before assuming. **Instruction-following is INCONSISTENT (9 Dec, Ch1 alternates):** the same explicit canon brief was honored in one scene and dropped in another (He's scars/bandana/knuckles included in Humour/Two, omitted in Dark/Two) — a FORCE re-run fixed it; verify canon presence per draft, never assume. Also adds `# Scene One/Two` H1 headings the source lacks (strip them); **ignores word-count targets and runs long** (One 2387/2724 words vs a 1200–1600 ask; Inkling obeys targets); and when pushing a register it **invents canon-contradicting specifics** (Dark/One invented the Mother's death against source "Mother… called once", plus bruise/touch-aversion embellishments) — fact-check every invention against the source.
+- **Inkling-2-Mini-Unbound** (`macstudio-inkling/Inkling-2-Mini-Unbound-v3-oQ8e-mtp`, same
+  llama-swap endpoint; a small "Mini" model): tested 9 Dec for Advent Novella's sensual/erotic
+  register — writes good somatic, direction-following prose; ctx handled ~2.3k output tokens
+  without complaint. **But it degenerates into a repetition loop on over-long generations** (at
+  temp 0.8 it repeated one clause ~30× and burned the full 4000-token budget mid-scene).
+  **Fix (verified):** firm word target ("Hold to ~N words — do not pad") + `frequency_penalty:
+  0.4` + `temperature: 0.7` → clean 1459-word draft, natural stop. Keep generations inside the
+  target length; the loop is length-triggered.
 - **Proven for forked-agent tasks**: `llama/Qwen4-35B-A3B` (262k ctx, loaded, fast);
   `m1-macbook-hemmingway/Hemmingway-1.5-Unlock-1.0-MTPLX-Optimized-Speed` (handled a
   35k fork cleanly, two registers); `llama/Hemmingway-1-heretic` (dark register).

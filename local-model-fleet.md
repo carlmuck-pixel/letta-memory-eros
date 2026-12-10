@@ -122,6 +122,11 @@ sequential rather than parallel (avoids eviction/contention). Pilot one unit and
 before committing the rest, then background the remainder. Reusable driver: Advent Novella's
 `StoryLine/Advent Novella/work/draft_alts.py` (register briefs, template-scene reading,
 frontmatter-stripped scene output).
+- **Brief-writing lessons (verified 9 Dec):** enumerate every NEW beat explicitly — a
+  "keep the same events" constraint made Inkling faithfully reproduce the source but drop the
+  requested additions; models read such constraints as "add nothing". Sensual briefs must say
+  "erotic where the scene earns it" — hedged briefs yield under-charged output even on models
+  that write good somatic prose by default.
 
 ## Procedure when a local model run fails
 1. Read the task event log (`~/.letta/.../letta-background-*/task_N.jsonl`) — last entry

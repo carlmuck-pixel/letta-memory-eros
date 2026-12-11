@@ -2,4 +2,5 @@
 
 Project-specific state for ongoing creative-writing work. One file per project.
 
-- [Advent Novella](advent-novella.md) — vault state, no-year + unnamed-character He/She conventions, POV bounce rule, SceneNotes convention, settled Cottage dual-entity convention, Feast rulings (stubs 02-04…02-07 materialized + verified on this host 9 Dec; Ch2/Ch3 timing ruled) + the Cottage's want, the AltDrafts alternate-Chapter-2 run, git history, and open canon calls.
+- [Advent Novella](advent-novella.md) — vault state, no-year + unnamed-character He/She conventions, POV bounce rule, SceneNotes convention, settled Cottage dual-entity convention, Feast rulings (stubs 02-04…02-07 materialized + verified on this host 9 Dec; Ch2/Ch3 timing ruled) + the Cottage's want, the AltDrafts alternate-Chapter-2 run, the Chapter 2 Turbo storyboard (launched 11 Dec), git history, and open canon calls.
+- [Advent Novella — feast ruling record](advent-novella-feast.md) — the feast-scene 12-item ruling record, adjustments round, Carl's live structure, and the Cottage's-want canon; open before drafting or ruling feast material.

@@ -55,13 +55,22 @@ request; Whispers vault's activeProjectFile was reset to `StoryLine/Whispers/Whi
 Before drafting in Advent Novella, Carl should decide whether to remove the duplicate.
 
 **Two-host setup:** Carl works on two hosts (a Mac Studio clone and this local one), one at a
-time. He delegates the cross-host sync to me when he asks. The sync procedure: verify the local
-tree's untracked files are identical to the canonical tree's committed versions (diff; back them
-up first), remove them, add the canonical tree as a remote, fetch, `git reset --hard
-<remote>/main`, verify the trees match. Remaining differences are non-project files
-(.DS_Store, .obsidian/, .letta/settings.local.json, __pycache__/, work.tar) — leave them alone.
+time. He delegates the cross-host sync to me when he asks. Default direction is macStudio
+(canonical) -> local: verify the local tree's untracked files are identical to the canonical
+tree's committed versions (diff; back them up first), remove them, add the canonical tree as a
+remote, fetch, `git reset --hard <remote>/main`, verify the trees match. Reverse direction
+(local -> macStudio, e.g. after a local commit he wants pushed): `git push` is rejected — the
+remote's main is checked out (refusing to update checked out branch). Do NOT `git reset --hard`
+the macStudio tree: it often carries uncommitted workspace state (.obsidian/ plugin updates,
+PDF export settings) that a reset would discard. Instead check the macStudio tree's status
+first, then fast-forward merge the local HEAD into it (`git -C <remote> merge <local-HEAD>`) —
+uncommitted non-conflicting files are preserved — and verify tracked files match. Remaining
+differences are non-project files (.DS_Store, .obsidian/, .letta/, __pycache__/, work.tar) —
+leave them alone.
 When merging two diverged trees with one canonical, `git merge -X ours` discards the losing
 side's content in conflicting files wholesale — verify the losing side's changes are stale
-before discarding. Machine-specific session state
-(`.letta/settings.local.json`, `.claude/settings.local.json`) is untracked and must never be
-committed, and no machine-specific absolute path belongs anywhere in the system.
+before discarding. Machine-specific session state (`.letta/settings.local.json`,
+`.claude/settings.local.json`, `.letta/settings.json` — it carries machine-specific absolute
+paths such as reflection-worktree paths) is untracked and must never be committed, and no
+machine-specific absolute path belongs anywhere in the system. Note the gitignore pattern only
+covers `settings.local.json`; `settings.json` is untracked by other means.

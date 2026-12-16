@@ -54,7 +54,14 @@ The Whispers vault still holds a **duplicate** Advent Novella copy (left in plac
 request; Whispers vault's activeProjectFile was reset to `StoryLine/Whispers/Whispers.md`).
 Before drafting in Advent Novella, Carl should decide whether to remove the duplicate.
 
-**Two-host setup:** Carl works on two hosts (a Mac Studio clone and this local one) and sets up
-the cross-host sync himself; he only works in one host at a time. Machine-specific session state
+**Two-host setup:** Carl works on two hosts (a Mac Studio clone and this local one), one at a
+time. He delegates the cross-host sync to me when he asks. The sync procedure: verify the local
+tree's untracked files are identical to the canonical tree's committed versions (diff; back them
+up first), remove them, add the canonical tree as a remote, fetch, `git reset --hard
+<remote>/main`, verify the trees match. Remaining differences are non-project files
+(.DS_Store, .obsidian/, .letta/settings.local.json, __pycache__/, work.tar) — leave them alone.
+When merging two diverged trees with one canonical, `git merge -X ours` discards the losing
+side's content in conflicting files wholesale — verify the losing side's changes are stale
+before discarding. Machine-specific session state
 (`.letta/settings.local.json`, `.claude/settings.local.json`) is untracked and must never be
 committed, and no machine-specific absolute path belongs anywhere in the system.

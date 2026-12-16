@@ -15,6 +15,15 @@ description: Carl's local inference fleet — llama-swap endpoint and the local 
   been unreachable the evening of 8 Dec (ping loss, connect timeouts) — availability tracks
   Carl's MacBook being on the network, so probe before planning any run and check with Carl if
   it stays down. (This machine's own interface drifted once: 192.168.1.40 + CGN 100.101.190.34.)
+- **Provider registration (verified 16 Dec 2026):** `~/.letta/lc-local-backend/providers/auth.json`
+  registers two providers — `openai-compatible` (http://localhost:8040/v1) and `llama-cpp`
+  (http://spark-af0f:8080/v1 — the DGX Spark). Model handle format: `llama.cpp/<model-id>`
+  (e.g. `llama.cpp/llama/Qwen4-35B-A3B-Turbo-Brilliance-V2`); the provider name in auth.json is
+  `llama-cpp` (hyphen) but the handle prefix and `recentModels` use `llama.cpp/` (dot). To test
+  a model as a drafter: fire a short "help" prompt at the endpoint (curl or a subagent) to see
+  its mode menu, then run real prose tests. When `model` is omitted, subagents inherit the
+  parent conversation's model — to run parallel drafts on a chosen model, set the conversation
+  model or pass `model:` explicitly.
 - Letta discovers these models live from the endpoint (no local registration file).
   `reasoning_levels: ["none"]` and `context_window_limit: 128000` in `letta model list` are
   fallback defaults, NOT capability reports.
